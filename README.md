@@ -9,4 +9,4 @@ Instead it manages a list of dynamically allocated buffers.
 - fast access by index
 
 
-The utility was tested on Linux with CLion.
+The utility was tested on Linux with CLion configured for C++ 23
