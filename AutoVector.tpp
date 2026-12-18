@@ -4,6 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <utility>
+#include<print>
 
 template <typename T>
 AutoVector<T>::AutoVector()
@@ -129,10 +130,10 @@ void AutoVector<T>::Display() const
 
         for (std::size_t i = 0; i < buffer.size(); ++i)
         {
-            std::cout << buffer[i] << ' ';
+            std::print("{} ",buffer[i]);
         }
 
-        std::cout << '\n';
+        std::println();
         ++bufferIndex;
     }
 }
@@ -190,6 +191,23 @@ const T& AutoVector<T>::operator[](std::size_t index) const
     }
 
     throw std::out_of_range("AutoVector index out of range");
+}
+
+template<typename T>
+void AutoVector<T>::sort(std::size_t low_index, std::size_t high_index)
+{
+    for (T i = low_index; i < high_index; ++i)
+    {
+        T key = this->operator[](i);
+        T j = i - 1;
+
+        while (j >= 0 && this->operator[](j) > key) {
+            this->operator[](j+1) = this->operator[](j);
+            j--;
+        }
+
+        this->operator[](j+1) = key;
+    }
 }
 
 #endif // AUTOVECTOR_TPP

@@ -46,6 +46,8 @@ public:
 
     T& operator[](std::size_t index);
     const T& operator[](std::size_t index) const;
+
+    void sort(std::size_t , std::size_t);
 };
 
 #include "AutoVector.tpp"
